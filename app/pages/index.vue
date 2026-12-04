@@ -1,41 +1,25 @@
-<!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" />
-  <meta name="description" content="LYASKOVSKY — разработка веб-сервисов, корпоративных систем, AI-решений и интеграций для бизнеса." />
-  <title>LYASKOVSKY — веб-сервисы и AI для бизнеса</title>
-  <link rel="icon" type="image/svg+xml" href="./assets/lyaskovsky-mark-v3.svg" />
-  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon-v3.png" />
-  <link rel="stylesheet" href="./styles.css" />
-  <script src="./script.js" defer></script>
-</head>
-<body>
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <a class="skip-link" href="#main">К содержимому</a>
-  <header class="site-header" id="top">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="LYASKOVSKY — на главную">
-        <img src="./assets/lyaskovsky-logo-v3.svg" alt="" width="950" height="164" decoding="async" />
-      </a>
-      <nav class="desktop-nav" aria-label="Основная навигация">
-        <a href="#services">Услуги</a>
-        <a href="#portfolio">Решения</a>
-        <a href="#approach">Как работаем</a>
-        <a href="#about">О нас</a>
-        <a href="#subcontract">Субподряд</a>
-      </nav>
-      <a class="header-contact" href="#contact">Обсудить проект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
-      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav">
-        <span></span><span></span>
-      </button>
-    </div>
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Мобильная навигация" hidden>
-      <a href="#services">Услуги</a><a href="#portfolio">Решения</a><a href="#approach">Как работаем</a><a href="#about">О нас</a><a href="#subcontract">Субподряд</a><a href="#contact">Контакты</a>
-    </nav>
-  </header>
+<script setup>
+useSiteEffects()
+useSeoMeta({
+  title: 'Разработка веб-сервисов и корпоративных систем на заказ — LYASKOVSKY',
+  description: 'Разрабатываем личные кабинеты и внутренние системы для бизнеса. Связываем CRM с учётными системами и создаём ИИ-помощников для поиска по документам.'
+})
+useHead({
+  link: [{ rel: 'canonical', href: 'https://lyaskovsky.ru/' }],
+  script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://lyaskovsky.ru/#organization",
+  "name": "LYASKOVSKY",
+  "url": "https://lyaskovsky.ru/",
+  "logo": "https://lyaskovsky.ru/assets/lyaskovsky-logo-v3.png",
+  "telephone": "+79168160717",
+  "email": "lae345@mail.ru"
+}) }]
+})
+</script>
 
+<template>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-main">
@@ -46,12 +30,12 @@
             <a class="btn btn-dark" href="#contact">Обсудить задачу <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
             <a class="inline-link" href="#portfolio">Посмотреть решение <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
           </div>
-          <p class="hero-assurance">Не нужно готовое ТЗ — начнём с вашей задачи.</p>
+          <p class="hero-assurance">Не нужно готовое ТЗ - начнём с вашей задачи.</p>
         </div>
         <figure class="hero-visual">
           <picture>
-            <source srcset="./assets/lyaskovsky-system-subtle.webp" type="image/webp" />
-            <img src="./assets/lyaskovsky-system-subtle.png" alt="Сдержанная серебристая 3D-модель цифровой системы: монитор с лёгкими голубыми акцентами, хранилище данных и вычислительный модуль соединены кабелями" width="1536" height="1024" fetchpriority="high" decoding="async" />
+            <source srcset="/assets/lyaskovsky-system-subtle.webp" type="image/webp" />
+            <img src="/assets/lyaskovsky-system-subtle.png" alt="Сдержанная серебристая 3D-модель цифровой системы: монитор с лёгкими голубыми акцентами, хранилище данных и вычислительный модуль соединены кабелями" width="1536" height="1024" fetchpriority="high" decoding="async" />
           </picture>
         </figure>
       </div>
@@ -60,26 +44,26 @@
     <section class="services section" id="services" aria-labelledby="services-heading">
       <div class="wrap">
         <div class="section-heading">
-          <h2 id="services-heading">Что мы делаем</h2>
+          <h2 id="services-heading">Услуги разработки</h2>
           <p>Четыре направления, которые закрывают большинство задач: от внутренней системы до AI-помощника.</p>
         </div>
         <span id="solutions" class="anchor-alias" aria-hidden="true"></span>
         <div class="service-index">
           <article class="service-line">
-            <div class="service-copy"><h3>Корпоративные системы</h3><p>Заявки, документы, согласования и роли сотрудников — в одном рабочем пространстве.</p></div>
-            <figure class="service-visual"><img src="./assets/document-approval-tray.webp" alt="Лоток с документами и синим зажимом для согласования" width="960" height="720" loading="lazy" decoding="async" /></figure>
+            <div class="service-copy"><h3><NuxtLink to="/services/corporate-systems">Корпоративные системы</NuxtLink></h3><p>Заявки, документы, согласования и роли сотрудников - в одном рабочем пространстве.</p></div>
+            <figure class="service-visual"><img src="/assets/document-approval-tray.webp" alt="Лоток с документами и синим зажимом для согласования" width="960" height="720" loading="lazy" decoding="async" /></figure>
           </article>
           <article class="service-line">
-            <div class="service-copy"><h3>Веб-сервисы и кабинеты</h3><p>Клиентские порталы, B2B-сервисы и развитие уже существующих продуктов.</p></div>
-            <figure class="service-visual"><img src="./assets/client-order-panel.webp" alt="Панель личного кабинета со статусом заказа и посылкой" width="960" height="720" loading="lazy" decoding="async" /></figure>
+            <div class="service-copy"><h3><NuxtLink to="/services/web-portals">Веб-сервисы и кабинеты</NuxtLink></h3><p>Клиентские порталы, B2B-сервисы и развитие уже существующих продуктов.</p></div>
+            <figure class="service-visual"><img src="/assets/client-order-panel.webp" alt="Панель личного кабинета со статусом заказа и посылкой" width="960" height="720" loading="lazy" decoding="async" /></figure>
           </article>
           <article class="service-line">
-            <div class="service-copy"><h3>Интеграции и автоматизация</h3><p>Связываем сайт, CRM, учётные системы и API, чтобы данные не переносили вручную.</p></div>
-            <figure class="service-visual"><img src="./assets/data-transfer-module.webp" alt="Сервер и хранилище данных, соединённые прозрачным каналом с синей капсулой" width="960" height="720" loading="lazy" decoding="async" /></figure>
+            <div class="service-copy"><h3><NuxtLink to="/services/integrations">Интеграции и автоматизация</NuxtLink></h3><p>Связываем сайт, CRM, учётные системы и API, чтобы данные не переносили вручную.</p></div>
+            <figure class="service-visual"><img src="/assets/data-transfer-module.webp" alt="Сервер и хранилище данных, соединённые прозрачным каналом с синей капсулой" width="960" height="720" loading="lazy" decoding="async" /></figure>
           </article>
           <article class="service-line">
-            <div class="service-copy"><h3>AI-инструменты</h3><p>Поиск по документам, обработка обращений и помощники для рабочих задач.</p></div>
-            <figure class="service-visual"><img src="./assets/ai-document-answer.webp" alt="Стопка документов и стеклянная карточка, увеличивающая выделенный фрагмент" width="960" height="720" loading="lazy" decoding="async" /></figure>
+            <div class="service-copy"><h3><NuxtLink to="/services/ai-assistants">AI-инструменты</NuxtLink></h3><p>Поиск по документам, обработка обращений и помощники для рабочих задач.</p></div>
+            <figure class="service-visual"><img src="/assets/ai-document-answer.webp" alt="Стопка документов и стеклянная карточка, увеличивающая выделенный фрагмент" width="960" height="720" loading="lazy" decoding="async" /></figure>
           </article>
         </div>
       </div>
@@ -117,7 +101,7 @@
           </ol>
         </div>
         <figure class="approach-model">
-          <picture><source srcset="./assets/architecture-layers-v3.webp" type="image/webp" /><img src="./assets/architecture-layers-v3.png" width="1254" height="1254" alt="Трёхуровневая архитектура цифрового продукта: интерфейс сверху, обработка запросов и бизнес-логика в центре, хранение данных в основании. Уровни соединены вертикальными каналами." loading="lazy" decoding="async" /></picture>
+          <picture><source srcset="/assets/architecture-layers-v3.webp" type="image/webp" /><img src="/assets/architecture-layers-v3.png" width="1254" height="1254" alt="Трёхуровневая архитектура цифрового продукта: интерфейс сверху, обработка запросов и бизнес-логика в центре, хранение данных в основании. Уровни соединены вертикальными каналами." loading="lazy" decoding="async" /></picture>
         </figure>
       </div>
     </section>
@@ -129,19 +113,18 @@
           <figure class="about-team-visual">
             <div class="team-triptych">
               <div class="team-person">
-                <picture><source srcset="./assets/team-member-01.webp" type="image/webp" /><img src="./assets/team-member-01.png" alt="Портрет сотрудника LYASKOVSKY на фоне кирпичной стены" width="640" height="640" loading="lazy" decoding="async" /></picture>
+                <picture><source srcset="/assets/team-member-01.webp" type="image/webp" /><img src="/assets/team-member-01.png" alt="Портрет сотрудника LYASKOVSKY на фоне кирпичной стены" width="640" height="640" loading="lazy" decoding="async" /></picture>
                 <h3>Артём Ковалёв</h3><p>Backend-разработка</p>
               </div>
               <div class="team-person">
-                <picture><source srcset="./assets/team-member-02.webp" type="image/webp" /><img src="./assets/team-member-02.png" alt="Портрет сотрудника LYASKOVSKY возле панорамного окна" width="640" height="640" loading="lazy" decoding="async" /></picture>
+                <picture><source srcset="/assets/team-member-02.webp" type="image/webp" /><img src="/assets/team-member-02.png" alt="Портрет сотрудника LYASKOVSKY возле панорамного окна" width="640" height="640" loading="lazy" decoding="async" /></picture>
                 <h3>Даниил Миронов</h3><p>Frontend-разработка</p>
               </div>
               <div class="team-person">
-                <picture><source srcset="./assets/team-member-03.webp" type="image/webp" /><img src="./assets/team-member-03.png" alt="Портрет сотрудника LYASKOVSKY на городской набережной" width="640" height="640" loading="lazy" decoding="async" /></picture>
+                <picture><source srcset="/assets/team-member-03.webp" type="image/webp" /><img src="/assets/team-member-03.png" alt="Портрет сотрудника LYASKOVSKY на городской набережной" width="640" height="640" loading="lazy" decoding="async" /></picture>
                 <h3>Никита Беляев</h3><p>AI и интеграции</p>
               </div>
             </div>
-            <figcaption>Фотографии реальные. Имена и должности — временные данные для макета.</figcaption>
           </figure>
         </div>
         <div class="about-content">
@@ -165,7 +148,7 @@
             <li><h3>Веб-разработка</h3><p>Личные кабинеты, внутренние интерфейсы, развитие существующих продуктов.</p></li>
             <li><h3>AI и автоматизация</h3><p>Обработка документов, поиск информации, автоматизация рабочих процессов.</p></li>
           </ol>
-          <p class="subcontract-terms">Согласуем этапы, критерии приёмки и передачу кода. NDA и работа под вашим брендом — по договорённости; с конечным заказчиком общаемся только по согласованию с вами.</p>
+          <p class="subcontract-terms">Согласуем этапы, критерии приёмки и передачу кода. NDA и работа под вашим брендом - по договорённости; с конечным заказчиком общаемся только по согласованию с вами.</p>
         </div>
       </div>
     </section>
@@ -184,7 +167,7 @@
         </div>
         <form class="contact-form" id="project-form" action="mailto:lae345@mail.ru" method="POST" enctype="text/plain" aria-label="Заявка по электронной почте">
           <h3>Оставить заявку</h3>
-          <p class="contact-form-intro">Опишите задачу — подготовим письмо для отправки с вашей почты.</p>
+          <p class="contact-form-intro">Опишите задачу - подготовим письмо для отправки с вашей почты.</p>
           <div class="contact-fields">
             <div class="contact-field">
               <label for="contact-name">Ваше имя</label>
@@ -210,10 +193,4 @@
       </div>
     </section>
   </main>
-
-  <footer class="footer dark-section">
-    <div class="wrap footer-main"><a href="#top" class="brand" aria-label="LYASKOVSKY — на главную"><img src="./assets/lyaskovsky-logo-v3.svg" alt="" width="950" height="164" loading="lazy" /></a><p>Заказная разработка корпоративных систем, веб-сервисов и AI-автоматизации.</p><div class="footer-links"><a class="footer-contact" href="https://t.me/Andreyl912" target="_blank" rel="noopener noreferrer">Telegram · @Andreyl912</a><a href="tel:+79168160717">+7 916 816-07-17</a><a href="mailto:lae345@mail.ru">lae345@mail.ru</a></div></div>
-    <div class="wrap footer-bottom"><span>© 2026 LYASKOVSKY</span><span>Корпоративные системы · API · AI</span><span>Демонстрационная версия</span></div>
-  </footer>
-</body>
-</html>
+</template>

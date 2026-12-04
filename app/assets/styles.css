@@ -106,7 +106,7 @@ img { max-width: 100%; }
 .solution-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #cbdde9; border-bottom: 1px solid #cbdde9; }
 .solution-item { min-width: 0; padding: clamp(30px, 3.7vw, 54px) clamp(28px, 4.3vw, 64px) clamp(31px, 3.8vw, 55px) 0; display: flex; flex-direction: column; }
 .solution-item + .solution-item { border-left: 1px solid #cbdde9; padding-left: clamp(28px, 4.3vw, 64px); padding-right: 0; }
-.solution-item h3 { font-size: clamp(32px, 3.35vw, 49px); font-weight: 600; line-height: 1.15; letter-spacing: -.035em; }
+.solution-item :is(h2, h3) { font-size: clamp(32px, 3.35vw, 49px); font-weight: 600; line-height: 1.15; letter-spacing: -.035em; }
 .solution-description { color: #4f6270; font-size: 16px; line-height: 1.75; margin-top: 20px; max-width: 455px; }
 .solution-action { margin-top: 29px; color: var(--accent-strong); border-bottom-color: #8dbbd8; }
 
@@ -303,7 +303,7 @@ img { max-width: 100%; }
   .solution-pair { grid-template-columns: 1fr; }
   .solution-item, .solution-item + .solution-item { padding: 29px 0 33px; border-left: 0; }
   .solution-item + .solution-item { border-top: 1px solid #cbdde9; }
-  .solution-item h3 { font-size: clamp(32px, 8vw, 43px); }
+  .solution-item :is(h2, h3) { font-size: clamp(32px, 8vw, 43px); }
   .solution-description { font-size: 14px; margin-top: 14px; }
   .approach h2 { font-size: clamp(38px, 8.2vw, 52px); }
   .approach-points { margin-top: 28px; }
@@ -346,3 +346,15 @@ img { max-width: 100%; }
   .approach-model:hover img, .team-person:hover img, .hero-visual img { transform: none !important; }
   .approach-points li:hover { padding-left: 0; }
 }
+
+.service-copy h3 a { display: inline-block; transition: color .22s ease, transform .22s var(--motion-ease); }
+.service-copy h3 a:focus-visible { color: var(--accent-strong); }
+@media (hover: hover) {
+  .service-copy h3 a:hover { color: var(--accent-strong); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .service-copy h3 a:hover { transform: translateX(4px); }
+}
+
+.service-hero .hero-visual { width: min(100%, 620px); margin: 0 auto; }
+.service-hero h1 { hyphens: auto; overflow-wrap: anywhere; }
