@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860">
+  <rect width="1440" height="860" fill="#e6eae6"/>
+  <rect x="24" y="22" width="1392" height="816" rx="10" fill="#f8f9f6" stroke="#c3cec7" stroke-width="2"/>
+  <path d="M34 22H1406Q1416 22 1416 32V100H24V32Q24 22 34 22Z" fill="#202b2b"/>
+  <rect x="50" y="49" width="29" height="29" rx="4" fill="#c6ae79"/>
+  <path d="M58 56V70H71" fill="none" stroke="#202b2b" stroke-width="4" stroke-linecap="square"/>
+  <text x="98" y="71" fill="#f5f7f4" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700">Пространственные данные</text>
+  <text x="1380" y="70" text-anchor="end" fill="#d2c9af" font-family="DejaVu Sans, sans-serif" font-size="15" letter-spacing="2">ДЕМО · МАКЕТ ИНТЕРФЕЙСА</text>
+  <rect x="24" y="100" width="344" height="738" fill="#fafbf8"/>
+  <path d="M368 100V838" stroke="#cbd4ce" stroke-width="2"/>
+  <text x="61" y="160" fill="#202b2b" font-family="DejaVu Sans, sans-serif" font-size="31" font-weight="700">Территории</text>
+  <text x="61" y="200" fill="#697770" font-family="DejaVu Sans, sans-serif" font-size="16">Поиск и фильтрация объектов</text>
+  <rect x="60" y="232" width="273" height="57" rx="4" fill="#fff" stroke="#cbd4ce" stroke-width="2"/>
+  <circle cx="85" cy="259" r="9" fill="none" stroke="#63736c" stroke-width="3"/>
+  <path d="M91 265L101 275" stroke="#63736c" stroke-width="3" stroke-linecap="round"/>
+  <text x="117" y="267" fill="#78877e" font-family="DejaVu Sans, sans-serif" font-size="16">Найти объект</text>
+  <text x="61" y="341" fill="#34433b" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700">Тип объекта</text>
+  <rect x="60" y="359" width="273" height="52" rx="4" fill="#f2f5f0" stroke="#cbd4ce" stroke-width="2"/>
+  <text x="80" y="392" fill="#536158" font-family="DejaVu Sans, sans-serif" font-size="16">Все категории</text>
+  <path d="M302 379l7 8 7-8" fill="none" stroke="#697870" stroke-width="3"/>
+  <text x="61" y="457" fill="#34433b" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700">Слои карты</text>
+  <g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#43534b">
+    <rect x="62" y="480" width="22" height="22" rx="3" fill="#637e67"/><path d="M68 491l5 5 8-11" stroke="#fff" stroke-width="2.5" fill="none"/>
+    <text x="100" y="498">Объекты</text>
+    <rect x="62" y="531" width="22" height="22" rx="3" fill="#637e67"/><path d="M68 542l5 5 8-11" stroke="#fff" stroke-width="2.5" fill="none"/>
+    <text x="100" y="549">Территории</text>
+    <rect x="62" y="582" width="22" height="22" rx="3" fill="#fff" stroke="#a9b7af" stroke-width="2"/>
+    <text x="100" y="600">Документы</text>
+  </g>
+  <path d="M60 657H333" stroke="#d8dfd9" stroke-width="2"/>
+  <rect x="60" y="691" width="273" height="58" rx="4" fill="#222e2d"/>
+  <text x="196" y="726" text-anchor="middle" fill="#f9faf6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700">Применить фильтры</text>
+
+  <rect x="369" y="101" width="1046" height="736" fill="#dfe8df"/>
+  <path d="M369 740L490 670L597 702L695 642L788 689L889 624L970 666L1071 600L1160 635L1289 557L1416 606V838H369Z" fill="#d3dfcf"/>
+  <path d="M369 194L467 157L554 194L647 156L744 216L836 171L950 209L1064 152L1166 195L1265 160L1416 214V101H369Z" fill="#d0ded0"/>
+  <path d="M416 336L509 257L612 310L703 243L800 305L884 276L984 361L1090 303L1201 347L1356 292" fill="none" stroke="#c5d6c7" stroke-width="75" stroke-linecap="round"/>
+  <path d="M395 715C520 644 607 571 689 552S853 466 937 403S1124 320 1190 267S1345 191 1417 155" fill="none" stroke="#bdd2d2" stroke-width="79" stroke-linecap="round"/>
+  <path d="M395 715C520 644 607 571 689 552S853 466 937 403S1124 320 1190 267S1345 191 1417 155" fill="none" stroke="#d6e6e3" stroke-width="34" stroke-linecap="round"/>
+  <g fill="none" stroke="#f8faf7" stroke-linecap="round">
+    <path d="M383 274C585 349 656 404 782 442S1110 521 1416 463" stroke-width="21"/>
+    <path d="M554 101C568 284 531 402 555 521S611 753 593 838" stroke-width="23"/>
+    <path d="M932 101C908 261 893 381 930 514S1069 726 1046 838" stroke-width="19"/>
+    <path d="M369 639C625 589 789 677 1016 611S1256 529 1416 549" stroke-width="13"/>
+  </g>
+  <g fill="none" stroke="#b7c9ba" stroke-width="2">
+    <path d="M369 274C582 341 655 397 782 434S1100 514 1416 459"/>
+    <path d="M554 101C568 284 531 402 555 521S611 753 593 838"/>
+    <path d="M932 101C908 261 893 381 930 514S1069 726 1046 838"/>
+  </g>
+  <g fill="#b7cbb6" stroke="#98b39d" stroke-width="3">
+    <path d="M702 316l83-33 56 47-19 70-98-4Z"/>
+    <path d="M1015 514l112-20 55 48-58 56-112-19Z"/>
+    <path d="M1260 382l91-45 48 38-28 83-94-9Z"/>
+    <path d="M442 524l91-37 48 61-33 57-95-16Z"/>
+  </g>
+  <path d="M728 319l52-25 48 37-15 56-83-1Z" fill="#c9b684" stroke="#a48d5b" stroke-width="4"/>
+  <g fill="#264437" stroke="#fff" stroke-width="5">
+    <circle cx="500" cy="375" r="12"/>
+    <circle cx="1014" cy="325" r="12"/>
+    <circle cx="1201" cy="643" r="12"/>
+    <circle cx="765" cy="622" r="12"/>
+  </g>
+  <circle cx="781" cy="353" r="21" fill="#fff" stroke="#9d895b" stroke-width="5"/>
+  <circle cx="781" cy="353" r="10" fill="#806c41"/>
+  <rect x="812" y="385" width="360" height="114" rx="6" fill="#fff" stroke="#bdc9c1" stroke-width="2"/>
+  <text x="844" y="423" fill="#1f2e27" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">Объект выбран</text>
+  <text x="844" y="454" fill="#61716a" font-family="DejaVu Sans, sans-serif" font-size="15">Данные и документы доступны</text>
+  <text x="844" y="477" fill="#61716a" font-family="DejaVu Sans, sans-serif" font-size="15">в карточке объекта</text>
+  <rect x="1129" y="711" width="234" height="73" rx="5" fill="#fff" stroke="#bdc9c1" stroke-width="2"/>
+  <text x="1156" y="740" fill="#33483b" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700">Схематическая карта</text>
+  <path d="M1156 759H1274" stroke="#35463f" stroke-width="4"/>
+  <path d="M1156 755V764M1274 755V764" stroke="#35463f" stroke-width="3"/>
+</svg>

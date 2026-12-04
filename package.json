@@ -1,0 +1,14 @@
+{
+  "name": "lyaskovsky-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Editable source for the LYASKOVSKY agency website",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}
