@@ -26,7 +26,7 @@
 root /srv/lyaskovsky/dist;
 index index.html;
 
-rewrite ^(/services/(?:corporate-systems|web-portals|integrations|ai-assistants))\.html$ $1 permanent;
+rewrite ^(/services/(?:corporate-systems|web-portals|integrations|ai-assistants))\.html$ https://lyaskovsky.ru$1 permanent;
 
 location /services/ {
     try_files $uri/index.html =404;
