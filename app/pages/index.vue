@@ -126,7 +126,6 @@ useHead({
               <figure class="service-thumbnail">
                 <MotionArtwork :name="service.artwork" :alt="service.alt" :width="1448" :height="1086" />
               </figure>
-              <SiteArrow />
             </NuxtLink>
           </li>
         </ol>

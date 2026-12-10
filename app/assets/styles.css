@@ -289,7 +289,6 @@ button { cursor: pointer; }
 }
 .service-list li + li { border-top: 1px solid var(--line); }
 .service-row {
-  position: relative;
   display: grid;
   grid-template-columns: clamp(48px, 6vw, 88px) minmax(0, 1fr) minmax(120px, 30%);
   align-items: center;
@@ -329,17 +328,6 @@ button { cursor: pointer; }
   object-fit: contain;
   transition: transform var(--transition) var(--ease);
 }
-.service-row .site-arrow {
-  position: absolute;
-  top: 14px;
-  right: 8px;
-  color: var(--violet-dark);
-  font-size: 15px;
-  opacity: 0;
-  transform: translate(-3px, 3px);
-  transition: opacity var(--quick), transform var(--quick) var(--ease);
-}
-.service-row:focus-visible .site-arrow { opacity: 1; transform: none; }
 
 .approach-layout {
   align-items: center;
@@ -486,13 +474,18 @@ button { cursor: pointer; }
   grid-template-columns: 22px minmax(0, 1fr);
   gap: 8px;
   align-items: start;
-  margin-bottom: 14px;
   color: var(--muted);
   font-size: 13px;
 }
 .contact-consent input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--violet); }
 .contact-consent label { cursor: pointer; }
-.consent-links { display: flex; flex-wrap: wrap; column-gap: 12px; }
+.consent-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 8px 0 14px;
+  font-size: 13px;
+}
 .consent-links a { color: var(--violet-dark); text-decoration: underline; text-underline-offset: .15em; }
 .contact-privacy, .contact-feedback { margin-top: 8px; color: var(--muted); font-size: 13px; }
 .contact-feedback:empty { margin: 0; }
@@ -555,7 +548,6 @@ button { cursor: pointer; }
   .team-portraits picture:hover img { transform: scale(1.045); }
   .service-row:hover { background: var(--surface); }
   .service-row:hover .motion-artwork { transform: translateY(-3px); }
-  .service-row:hover .site-arrow { opacity: 1; transform: none; }
 }
 
 @media (min-width: 981px) {
@@ -692,7 +684,6 @@ button { cursor: pointer; }
     min-height: 100px;
   }
   .service-row .index-number { font-size: clamp(23px, 5.4vw, 32px); }
-  .service-row .site-arrow { right: 6px; }
   .service-row h3, .approach-steps h3 { font-size: clamp(19px, 5vw, 26px); }
   .service-row-copy p { font-size: clamp(14px, 3.65vw, 16px); }
   .service-thumbnail { height: auto; aspect-ratio: 1; border-radius: var(--radius-control); }

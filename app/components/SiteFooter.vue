@@ -1,7 +1,5 @@
 <script setup>
 import { contact, homeNavigation, legalLinks } from '~/data/site'
-
-const { apiReady } = useContactAvailability()
 </script>
 
 <template>
@@ -16,7 +14,7 @@ const { apiReady } = useContactAvailability()
         <a :href="'tel:' + contact.phone">{{ contact.displayedPhone }}</a>
         <a :href="'mailto:' + contact.email">{{ contact.email }}</a>
       </address>
-      <div v-if="apiReady" class="footer-legal">
+      <div class="footer-legal">
         <a v-for="link in legalLinks" :key="link.href" :href="link.href">{{ link.label }}</a>
       </div>
       <small>© 2026 LYASKOVSKY.</small>

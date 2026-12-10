@@ -74,17 +74,15 @@ async function submitProject(event) {
 
       <div v-if="apiReady" id="contact-consent" class="contact-consent">
         <input id="contact-consent-checkbox" name="consent" type="checkbox" required />
-        <div>
-          <label for="contact-consent-checkbox">Даю согласие на обработку персональных данных для ответа на обращение.</label>
-          <div class="consent-links">
-            <a v-for="link in legalLinks" :key="link.href" :href="link.href"
-               target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
-          </div>
-        </div>
+        <label for="contact-consent-checkbox">Даю согласие на обработку персональных данных для ответа на обращение.</label>
       </div>
 
       <input name="website" type="text" tabindex="-1" autocomplete="off" class="contact-honeypot" aria-hidden="true" />
     </fieldset>
+    <div class="consent-links">
+      <a v-for="link in legalLinks" :key="link.href" :href="link.href"
+         target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+    </div>
     <button class="btn btn-violet contact-submit" type="submit" :disabled="!apiReady || sending"
             :aria-busy="sending" :aria-describedby="apiReady ? 'contact-privacy' : 'contact-availability'">
       {{ sending ? 'Отправляем письмо…' : 'Отправить письмо' }} <SiteArrow />
