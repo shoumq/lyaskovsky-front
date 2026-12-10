@@ -1,5 +1,6 @@
 export function useContactAvailability() {
-  const apiReady = useState('contact-api-ready', () => false)
+  const apiStatus = useState('contact-api-status', () => 'checking')
+  const apiReady = computed(() => apiStatus.value === 'ready')
 
   async function checkAvailability() {
     try {
@@ -7,13 +8,14 @@ export function useContactAvailability() {
         cache: 'no-store',
         signal: AbortSignal.timeout(1700)
       })
-      if (!response.ok) return
-      const health = await response.json()
-      apiReady.value = health.service === 'lyaskovsky-contact' && health.ready === true
+      const health = response.ok ? await response.json() : null
+      apiStatus.value = health?.service === 'lyaskovsky-contact' && health.ready === true
+        ? 'ready'
+        : 'unavailable'
     } catch {
-      // Static hosting and connection failures both use the email workflow.
+      apiStatus.value = 'unavailable'
     }
   }
 
-  return { apiReady, checkAvailability }
+  return { apiReady, apiStatus, checkAvailability }
 }

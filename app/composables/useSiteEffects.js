@@ -47,13 +47,6 @@ export function useSiteEffects(main) {
             [{ opacity: .76, translate: '0 12px' }, { opacity: 1, translate: '0 0' }],
             { duration, delay: index * 55, easing }
           ))
-
-          if (target.matches('.approach-visual') && window.matchMedia('(min-width: 981px)').matches) {
-            track(target.querySelector('picture').animate(
-              [{ translate: '0 0' }, { translate: '0 -7px' }, { translate: '0 0' }],
-              { duration: 2800, easing: 'ease-in-out' }
-            ))
-          }
         }
       }, { threshold: .12 })
 

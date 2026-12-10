@@ -7,7 +7,7 @@ export const homeNavigation = [
 
 export const contact = {
   telegram: 'https://t.me/Andreyl912',
-  email: 'lae345@mail.ru',
+  email: 'info@lyaskovsky.ru',
   phone: '+79168160717',
   displayedPhone: '+7 916 816-07-17'
 }

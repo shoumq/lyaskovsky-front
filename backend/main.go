@@ -306,9 +306,8 @@ func (c config) send(ctx context.Context, data inquiry) error {
 	if err := w.Close(); err != nil {
 		return fmt.Errorf("smtp finalize: %w", err)
 	}
-	if err := client.Quit(); err != nil {
-		return fmt.Errorf("smtp quit: %w", err)
-	}
+	// The relay has already accepted the message. A failed QUIT must not trigger a retry.
+	_ = client.Quit()
 	return nil
 }
 

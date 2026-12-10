@@ -1,4 +1,5 @@
 <script setup>
+import MotionArtwork from '~/components/MotionArtwork.vue'
 import services from '~/data/services.json'
 
 const route = useRoute()
@@ -9,7 +10,12 @@ const main = useTemplateRef('main')
 useSiteEffects(main)
 
 useSeoMeta({ title: service.title, description: service.description })
-useHead({ link: [{ rel: 'canonical', href: 'https://lyaskovsky.ru/services/' + route.params.slug }] })
+useHead({
+  link: [
+    { rel: 'canonical', href: 'https://lyaskovsky.ru/services/' + route.params.slug },
+    { rel: 'preload', as: 'image', href: '/assets/' + service.artwork + '.webp', fetchpriority: 'high' }
+  ]
+})
 </script>
 
 <template>
@@ -25,8 +31,7 @@ useHead({ link: [{ rel: 'canonical', href: 'https://lyaskovsky.ru/services/' + r
           </div>
         </div>
         <figure class="hero-visual">
-          <img :src="service.image" :alt="service.alt" width="1448" height="1086"
-               fetchpriority="high" decoding="async" data-parallax />
+          <MotionArtwork :name="service.artwork" :alt="service.alt" :width="1448" :height="1086" interactive data-parallax />
         </figure>
       </div>
     </section>

@@ -1,4 +1,5 @@
 <script setup>
+import MotionArtwork from '~/components/MotionArtwork.vue'
 import services from '~/data/services.json'
 import { contact } from '~/data/site'
 
@@ -8,7 +9,7 @@ useSiteEffects(main)
 const solutions = [
   {
     slug: 'corporate-systems',
-    image: 'solution-corporate-system',
+    artwork: 'solution-corporate-system',
     width: 1536,
     height: 1024,
     title: 'Корпоративная система',
@@ -17,7 +18,7 @@ const solutions = [
   },
   {
     slug: 'ai-assistants',
-    image: 'solution-ai-assistant',
+    artwork: 'solution-ai-assistant',
     width: 1254,
     height: 1254,
     title: 'AI-помощник',
@@ -43,7 +44,10 @@ useSeoMeta({
   description: 'Разрабатываем личные кабинеты и внутренние системы для бизнеса. Связываем CRM с учётными системами и создаём ИИ-помощников для поиска по документам.'
 })
 useHead({
-  link: [{ rel: 'canonical', href: 'https://lyaskovsky.ru/' }],
+  link: [
+    { rel: 'canonical', href: 'https://lyaskovsky.ru/' },
+    { rel: 'preload', as: 'image', href: '/assets/lyaskovsky-system-subtle.webp', fetchpriority: 'high' }
+  ],
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -71,12 +75,8 @@ useHead({
           </div>
         </div>
         <figure class="hero-visual">
-          <picture data-parallax>
-            <source srcset="/assets/lyaskovsky-system-subtle.webp" type="image/webp" />
-            <img src="/assets/lyaskovsky-system-subtle.png"
-                 alt="Монитор с фиолетовой схемой рабочих процессов, хранилище данных и вычислительный модуль, соединённые кабелями"
-                 width="1536" height="1024" fetchpriority="high" decoding="async" />
-          </picture>
+          <MotionArtwork name="lyaskovsky-system-subtle" :width="1536" :height="1024" interactive data-parallax
+                         alt="Монитор с фиолетовой схемой рабочих процессов, хранилище данных и вычислительный модуль, соединённые кабелями" />
         </figure>
       </div>
     </section>
@@ -91,8 +91,7 @@ useHead({
           <article v-for="solution in solutions" :key="solution.slug" class="solution" data-reveal>
             <NuxtLink class="solution-link" :to="'/services/' + solution.slug">
               <div class="solution-preview" :class="{ 'solution-preview-ai': solution.slug === 'ai-assistants' }">
-                <img :src="'/assets/' + solution.image + '.webp'" :alt="solution.alt"
-                     :width="solution.width" :height="solution.height" loading="lazy" decoding="async" />
+                <MotionArtwork :name="solution.artwork" :alt="solution.alt" :width="solution.width" :height="solution.height" />
               </div>
               <p class="solution-label">Концепт решения</p>
               <div class="solution-caption">
@@ -113,7 +112,7 @@ useHead({
         <div class="section-heading services-heading" data-reveal>
           <h2 id="services-heading">Услуги<br />разработки</h2>
           <p>Разрабатываем цифровые решения под задачи бизнеса — от корпоративных систем до <span class="keep-together">AI-инструментов</span>.</p>
-          <span class="fold-mark" aria-hidden="true"></span>
+          <a class="inline-link services-cta" href="#contact">Обсудить проект <SiteArrow /></a>
         </div>
         <span id="solutions" class="anchor-alias" aria-hidden="true"></span>
         <ol class="service-list" role="list">
@@ -125,7 +124,7 @@ useHead({
                 <p>{{ service.summary }}</p>
               </div>
               <figure class="service-thumbnail">
-                <img :src="service.image" :alt="service.alt" width="1448" height="1086" loading="lazy" decoding="async" />
+                <MotionArtwork :name="service.artwork" :alt="service.alt" :width="1448" :height="1086" />
               </figure>
               <SiteArrow />
             </NuxtLink>
@@ -149,12 +148,8 @@ useHead({
           </ol>
         </div>
         <figure class="approach-visual" data-reveal>
-          <picture>
-            <source srcset="/assets/architecture-layers-v3.webp" type="image/webp" />
-            <img src="/assets/architecture-layers-v3.png"
-                 alt="Три уровня программной архитектуры с фиолетовыми акцентами: интерфейс, бизнес-логика и хранилище данных"
-                 width="1254" height="1254" loading="lazy" decoding="async" />
-          </picture>
+          <MotionArtwork name="architecture-layers-v3" :width="1254" :height="1254" interactive
+                         alt="Три уровня программной архитектуры: интерфейс, бизнес-логика и хранилище данных" />
         </figure>
       </div>
     </section>
