@@ -13,7 +13,7 @@ useSeoMeta({ title: service.title, description: service.description })
 useHead({
   link: [
     { rel: 'canonical', href: 'https://lyaskovsky.ru/services/' + route.params.slug },
-    { rel: 'preload', as: 'image', href: '/assets/' + service.artwork + '.webp', fetchpriority: 'high' }
+    { rel: 'preload', as: 'image', href: '/assets/motion/' + service.artwork + '.svg', fetchpriority: 'high' }
   ]
 })
 </script>
@@ -31,7 +31,7 @@ useHead({
           </div>
         </div>
         <figure class="hero-visual">
-          <MotionArtwork :name="service.artwork" :alt="service.alt" :width="1448" :height="1086" interactive data-parallax />
+          <MotionArtwork :name="service.artwork" :alt="service.alt" :width="1448" :height="1086" priority data-parallax />
         </figure>
       </div>
     </section>

@@ -46,7 +46,7 @@ useSeoMeta({
 useHead({
   link: [
     { rel: 'canonical', href: 'https://lyaskovsky.ru/' },
-    { rel: 'preload', as: 'image', href: '/assets/lyaskovsky-system-subtle.webp', fetchpriority: 'high' }
+    { rel: 'preload', as: 'image', href: '/assets/motion/lyaskovsky-system-subtle.svg', fetchpriority: 'high' }
   ],
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
     '@context': 'https://schema.org',
@@ -75,7 +75,7 @@ useHead({
           </div>
         </div>
         <figure class="hero-visual">
-          <MotionArtwork name="lyaskovsky-system-subtle" :width="1536" :height="1024" interactive data-parallax
+          <MotionArtwork name="lyaskovsky-system-subtle" :width="1536" :height="1024" priority data-parallax
                          alt="Монитор с фиолетовой схемой рабочих процессов, хранилище данных и вычислительный модуль, соединённые кабелями" />
         </figure>
       </div>
@@ -148,7 +148,7 @@ useHead({
           </ol>
         </div>
         <figure class="approach-visual" data-reveal>
-          <MotionArtwork name="architecture-layers-v3" :width="1254" :height="1254" interactive
+          <MotionArtwork name="architecture-layers-v3" :width="1254" :height="1254"
                          alt="Три уровня программной архитектуры: интерфейс, бизнес-логика и хранилище данных" />
         </figure>
       </div>
