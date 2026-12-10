@@ -1,5 +1,43 @@
 <script setup>
-useSiteEffects()
+import services from '~/data/services.json'
+import { contact } from '~/data/site'
+
+const main = useTemplateRef('main')
+useSiteEffects(main)
+
+const solutions = [
+  {
+    slug: 'corporate-systems',
+    image: 'solution-corporate-system',
+    width: 1536,
+    height: 1024,
+    title: 'Корпоративная система',
+    description: 'Заявки, документы и процессы в одном месте.',
+    alt: 'Интерфейс корпоративной системы со списком заявок и статусами согласования'
+  },
+  {
+    slug: 'ai-assistants',
+    image: 'solution-ai-assistant',
+    width: 1254,
+    height: 1254,
+    title: 'AI-помощник',
+    description: 'Поиск по базе знаний и помощь сотрудникам.',
+    alt: 'Интерфейс AI-помощника с ответом на вопрос и ссылками на документы базы знаний'
+  }
+]
+
+const steps = [
+  { title: 'Разбираем задачу', description: 'Определяем цель, требования и план работы.' },
+  { title: 'Проектируем и разрабатываем', description: 'Показываем промежуточный результат и согласовываем решения.' },
+  { title: 'Запускаем и передаём', description: 'Передаём систему, документацию и доступы.' }
+]
+
+const portraits = [
+  'Портрет сотрудника LYASKOVSKY на фоне кирпичной стены',
+  'Портрет сотрудника LYASKOVSKY возле панорамного окна',
+  'Портрет сотрудника LYASKOVSKY на городской набережной'
+]
+
 useSeoMeta({
   title: 'Разработка веб-сервисов и корпоративных систем на заказ — LYASKOVSKY',
   description: 'Разрабатываем личные кабинеты и внутренние системы для бизнеса. Связываем CRM с учётными системами и создаём ИИ-помощников для поиска по документам.'
@@ -7,189 +45,159 @@ useSeoMeta({
 useHead({
   link: [{ rel: 'canonical', href: 'https://lyaskovsky.ru/' }],
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://lyaskovsky.ru/#organization",
-  "name": "LYASKOVSKY",
-  "url": "https://lyaskovsky.ru/",
-  "logo": "https://lyaskovsky.ru/assets/lyaskovsky-logo-v3.png",
-  "telephone": "+79168160717",
-  "email": "lae345@mail.ru"
-}) }]
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': 'https://lyaskovsky.ru/#organization',
+    name: 'LYASKOVSKY',
+    url: 'https://lyaskovsky.ru/',
+    logo: 'https://lyaskovsky.ru/assets/lyaskovsky-brand-mark.png',
+    telephone: contact.phone,
+    email: contact.email
+  }) }]
 })
 </script>
 
 <template>
-  <main id="main">
+  <main id="main" ref="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-main">
         <div class="hero-copy">
-          <h1 id="hero-title">Разрабатываем<br />веб-сервисы<br />и <span>AI-решения</span>.</h1>
-          <p>Создаём внутренние системы и клиентские сервисы, связываем данные и автоматизируем ручную работу. Для новых продуктов и уже работающего бизнеса.</p>
+          <p class="eyebrow">Разработка цифровых продуктов</p>
+          <h1 id="hero-title">Разрабатываем<br />веб-сервисы<br />и <em>AI-решения.</em></h1>
+          <p class="hero-description">Объединяем данные, автоматизируем процессы и создаём удобные инструменты для работы.</p>
           <div class="hero-actions">
-            <a class="btn btn-dark" href="#contact">Обсудить задачу <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
-            <a class="inline-link" href="#portfolio">Посмотреть решение <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
+            <a class="btn btn-dark" href="#contact">Обсудить проект <SiteArrow /></a>
+            <a class="inline-link" href="#portfolio">Посмотреть решения <SiteArrow direction="down" /></a>
           </div>
-          <p class="hero-assurance">Не нужно готовое ТЗ - начнём с вашей задачи.</p>
         </div>
         <figure class="hero-visual">
-          <picture>
+          <picture data-parallax>
             <source srcset="/assets/lyaskovsky-system-subtle.webp" type="image/webp" />
-            <img src="/assets/lyaskovsky-system-subtle.png" alt="Сдержанная серебристая 3D-модель цифровой системы: монитор с лёгкими голубыми акцентами, хранилище данных и вычислительный модуль соединены кабелями" width="1536" height="1024" fetchpriority="high" decoding="async" />
+            <img src="/assets/lyaskovsky-system-subtle.png"
+                 alt="Монитор с фиолетовой схемой рабочих процессов, хранилище данных и вычислительный модуль, соединённые кабелями"
+                 width="1536" height="1024" fetchpriority="high" decoding="async" />
           </picture>
         </figure>
       </div>
     </section>
 
-    <section class="services section" id="services" aria-labelledby="services-heading">
+    <section id="portfolio" class="solutions" aria-labelledby="portfolio-heading">
       <div class="wrap">
-        <div class="section-heading">
-          <h2 id="services-heading">Услуги разработки</h2>
-          <p>Четыре направления, которые закрывают большинство задач: от внутренней системы до AI-помощника.</p>
+        <div class="section-heading solutions-heading" data-reveal>
+          <h2 id="portfolio-heading">Решения для ваших задач</h2>
+          <p>Создаём прикладные системы и <span class="keep-together">AI-инструменты</span>, которые решают реальные задачи бизнеса.</p>
+        </div>
+        <div class="solution-grid">
+          <article v-for="solution in solutions" :key="solution.slug" class="solution" data-reveal>
+            <NuxtLink class="solution-link" :to="'/services/' + solution.slug">
+              <div class="solution-preview" :class="{ 'solution-preview-ai': solution.slug === 'ai-assistants' }">
+                <img :src="'/assets/' + solution.image + '.webp'" :alt="solution.alt"
+                     :width="solution.width" :height="solution.height" loading="lazy" decoding="async" />
+              </div>
+              <p class="solution-label">Концепт решения</p>
+              <div class="solution-caption">
+                <div>
+                  <h3>{{ solution.title }}</h3>
+                  <p>{{ solution.description }}</p>
+                </div>
+                <SiteArrow />
+              </div>
+            </NuxtLink>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-heading">
+      <div class="wrap services-layout ruled-section">
+        <div class="section-heading services-heading" data-reveal>
+          <h2 id="services-heading">Услуги<br />разработки</h2>
+          <p>Разрабатываем цифровые решения под задачи бизнеса — от корпоративных систем до <span class="keep-together">AI-инструментов</span>.</p>
+          <span class="fold-mark" aria-hidden="true"></span>
         </div>
         <span id="solutions" class="anchor-alias" aria-hidden="true"></span>
-        <div class="service-index">
-          <article class="service-line">
-            <div class="service-copy"><h3><NuxtLink to="/services/corporate-systems">Корпоративные системы</NuxtLink></h3><p>Заявки, документы, согласования и роли сотрудников - в одном рабочем пространстве.</p></div>
-            <figure class="service-visual"><img src="/assets/document-approval-tray.webp" alt="Лоток с документами и синим зажимом для согласования" width="960" height="720" loading="lazy" decoding="async" /></figure>
-          </article>
-          <article class="service-line">
-            <div class="service-copy"><h3><NuxtLink to="/services/web-portals">Веб-сервисы и кабинеты</NuxtLink></h3><p>Клиентские порталы, B2B-сервисы и развитие уже существующих продуктов.</p></div>
-            <figure class="service-visual"><img src="/assets/client-order-panel.webp" alt="Панель личного кабинета со статусом заказа и посылкой" width="960" height="720" loading="lazy" decoding="async" /></figure>
-          </article>
-          <article class="service-line">
-            <div class="service-copy"><h3><NuxtLink to="/services/integrations">Интеграции и автоматизация</NuxtLink></h3><p>Связываем сайт, CRM, учётные системы и API, чтобы данные не переносили вручную.</p></div>
-            <figure class="service-visual"><img src="/assets/data-transfer-module.webp" alt="Сервер и хранилище данных, соединённые прозрачным каналом с синей капсулой" width="960" height="720" loading="lazy" decoding="async" /></figure>
-          </article>
-          <article class="service-line">
-            <div class="service-copy"><h3><NuxtLink to="/services/ai-assistants">AI-инструменты</NuxtLink></h3><p>Поиск по документам, обработка обращений и помощники для рабочих задач.</p></div>
-            <figure class="service-visual"><img src="/assets/ai-document-answer.webp" alt="Стопка документов и стеклянная карточка, увеличивающая выделенный фрагмент" width="960" height="720" loading="lazy" decoding="async" /></figure>
-          </article>
-        </div>
+        <ol class="service-list" role="list">
+          <li v-for="(service, slug, index) in services" :key="slug" data-reveal>
+            <NuxtLink class="service-row" :to="'/services/' + slug">
+              <span class="index-number" aria-hidden="true">0{{ index + 1 }}</span>
+              <div class="service-row-copy">
+                <h3>{{ service.name }}</h3>
+                <p>{{ service.summary }}</p>
+              </div>
+              <figure class="service-thumbnail">
+                <img :src="service.image" :alt="service.alt" width="1448" height="1086" loading="lazy" decoding="async" />
+              </figure>
+              <SiteArrow />
+            </NuxtLink>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="portfolio section" id="portfolio" aria-labelledby="portfolio-heading">
-      <div class="wrap">
-        <div class="section-heading">
-          <h2 id="portfolio-heading">Примеры решений</h2>
-          <p>Два примера того, что можно создать для бизнеса. Это концепции, не выполненные клиентские проекты.</p>
-        </div>
-        <div class="solution-pair">
-          <article class="solution-item" aria-labelledby="solution-corporate-title">
-            <h3 id="solution-corporate-title">Корпоративная система</h3>
-            <p class="solution-description">Заявки, документы и согласования в одном интерфейсе. Видно статус каждой задачи и ответственного.</p>
-          </article>
-          <article class="solution-item" aria-labelledby="solution-ai-title">
-            <h3 id="solution-ai-title">AI-помощник</h3>
-            <p class="solution-description">Находит ответы во внутренних документах, помогает сотрудникам и показывает источники информации.</p>
-          </article>
-        </div>
-        <a class="inline-link solution-action" href="#contact">Обсудить похожее решение <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
-      </div>
-    </section>
-
-    <section class="approach section dark-section" id="approach" aria-labelledby="approach-heading">
-      <div class="wrap approach-layout">
+    <section id="approach" aria-labelledby="approach-heading">
+      <div class="wrap approach-layout ruled-section">
         <div class="approach-copy">
-          <h2 id="approach-heading">Как мы работаем</h2>
-          <p>Три понятных этапа. На каждом есть результат, который можно обсудить и проверить.</p>
-          <ol class="approach-points">
-            <li><div><h3>Разбираем задачу</h3><p>Определяем цель, сценарии и ограничения. Согласовываем состав работ.</p></div></li>
-            <li><div><h3>Проектируем и разрабатываем</h3><p>Создаём интерфейс, API и интеграции. Показываем промежуточные версии.</p></div></li>
-            <li><div><h3>Передаём результат</h3><p>Проверяем сценарии, передаём документацию и обсуждаем поддержку.</p></div></li>
+          <h2 id="approach-heading" data-reveal>Как мы работаем</h2>
+          <ol class="approach-steps" role="list">
+            <li v-for="(step, index) in steps" :key="step.title" data-reveal>
+              <span class="index-number" aria-hidden="true">0{{ index + 1 }}</span>
+              <div>
+                <h3>{{ step.title }}</h3>
+                <p>{{ step.description }}</p>
+              </div>
+            </li>
           </ol>
         </div>
-        <figure class="approach-model">
-          <picture><source srcset="/assets/architecture-layers-v3.webp" type="image/webp" /><img src="/assets/architecture-layers-v3.png" width="1254" height="1254" alt="Трёхуровневая архитектура цифрового продукта: интерфейс сверху, обработка запросов и бизнес-логика в центре, хранение данных в основании. Уровни соединены вертикальными каналами." loading="lazy" decoding="async" /></picture>
+        <figure class="approach-visual" data-reveal>
+          <picture>
+            <source srcset="/assets/architecture-layers-v3.webp" type="image/webp" />
+            <img src="/assets/architecture-layers-v3.png"
+                 alt="Три уровня программной архитектуры с фиолетовыми акцентами: интерфейс, бизнес-логика и хранилище данных"
+                 width="1254" height="1254" loading="lazy" decoding="async" />
+          </picture>
         </figure>
       </div>
     </section>
 
-    <section class="about section" id="about" aria-labelledby="about-heading">
-      <div class="wrap about-layout">
-        <div class="about-left">
-          <h2 id="about-heading">О нас<span>.</span></h2>
-          <figure class="about-team-visual">
-            <div class="team-triptych">
-              <div class="team-person">
-                <picture><source srcset="/assets/team-member-01.webp" type="image/webp" /><img src="/assets/team-member-01.png" alt="Портрет сотрудника LYASKOVSKY на фоне кирпичной стены" width="640" height="640" loading="lazy" decoding="async" /></picture>
-                <h3>Артём Ковалёв</h3><p>Backend-разработка</p>
-              </div>
-              <div class="team-person">
-                <picture><source srcset="/assets/team-member-02.webp" type="image/webp" /><img src="/assets/team-member-02.png" alt="Портрет сотрудника LYASKOVSKY возле панорамного окна" width="640" height="640" loading="lazy" decoding="async" /></picture>
-                <h3>Даниил Миронов</h3><p>Frontend-разработка</p>
-              </div>
-              <div class="team-person">
-                <picture><source srcset="/assets/team-member-03.webp" type="image/webp" /><img src="/assets/team-member-03.png" alt="Портрет сотрудника LYASKOVSKY на городской набережной" width="640" height="640" loading="lazy" decoding="async" /></picture>
-                <h3>Никита Беляев</h3><p>AI и интеграции</p>
-              </div>
-            </div>
-          </figure>
+    <section id="about" aria-labelledby="about-heading">
+      <div class="wrap about-layout ruled-section">
+        <div class="section-heading about-copy" data-reveal>
+          <p class="eyebrow">Команда</p>
+          <h2 id="about-heading">Понимаем не только код, но и задачу бизнеса.</h2>
+          <p>Сочетаем техническую экспертизу и понимание бизнес-процессов, чтобы создавать полезные и устойчивые решения.</p>
         </div>
-        <div class="about-content">
-          <p class="about-statement">Разработчики, которые понимают не только код, но и задачу бизнеса.</p>
-          <div class="about-description"><p>Работаем с интерфейсами, backend, API и AI. У участников команды есть опыт корпоративных и инфраструктурных проектов.</p></div>
+        <div class="team-portraits" data-reveal>
+          <picture v-for="(alt, index) in portraits" :key="alt">
+            <source :srcset="'/assets/team-member-0' + (index + 1) + '.webp'" type="image/webp" />
+            <img :src="'/assets/team-member-0' + (index + 1) + '.png'" :alt="alt"
+                 width="640" height="640" loading="lazy" decoding="async" />
+          </picture>
         </div>
       </div>
     </section>
 
-    <section class="subcontract section" id="subcontract" aria-labelledby="subcontract-heading">
-      <div class="wrap subcontract-layout">
+    <section id="subcontract" class="subcontract" aria-labelledby="subcontract-heading">
+      <div class="wrap subcontract-layout" data-reveal>
+        <h2 id="subcontract-heading">Разработка<br />на субподряде.</h2>
         <div class="subcontract-copy">
-          <p class="subcontract-label">Для IT-компаний и интеграторов</p>
-          <h2 id="subcontract-heading">Разработка<br />на субподряде.</h2>
-          <p class="subcontract-lead">Усилим вашу команду или возьмём отдельный модуль. Подключаемся к существующему проекту, работаем по вашим процессам и заранее согласовываем границы ответственности.</p>
-          <a class="btn btn-dark" href="#contact">Обсудить субподряд <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
+          <p>Подключаемся к вашим проектам как надёжная команда разработки.</p>
+          <p>Backend и API · Веб-разработка · AI и автоматизация</p>
         </div>
-        <div class="subcontract-details">
-          <ol class="subcontract-points">
-            <li><h3>Backend и API</h3><p>Go-сервисы, бизнес-логика, интеграции с внешними системами.</p></li>
-            <li><h3>Веб-разработка</h3><p>Личные кабинеты, внутренние интерфейсы, развитие существующих продуктов.</p></li>
-            <li><h3>AI и автоматизация</h3><p>Обработка документов, поиск информации, автоматизация рабочих процессов.</p></li>
-          </ol>
-          <p class="subcontract-terms">Согласуем этапы, критерии приёмки и передачу кода. NDA и работа под вашим брендом - по договорённости; с конечным заказчиком общаемся только по согласованию с вами.</p>
-        </div>
+        <a class="btn btn-white" href="#contact">Обсудить сотрудничество <SiteArrow /></a>
       </div>
     </section>
 
-    <section class="contact section dark-section" id="contact" aria-labelledby="contact-heading">
+    <section id="contact" class="contact-section" aria-labelledby="contact-heading">
       <div class="wrap contact-layout">
-        <div class="contact-copy">
+        <div class="section-heading contact-copy" data-reveal>
           <span id="faq" class="anchor-alias" aria-hidden="true"></span>
-          <h2 id="contact-heading">Есть задача?<br /><span>Давайте обсудим.</span></h2>
-          <p>Напишите, что нужно создать или изменить. Техническое задание необязательно.</p>
-          <div class="contact-action">
-            <a class="btn btn-dark" href="https://t.me/Andreyl912" target="_blank" rel="noopener noreferrer">Написать в Telegram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
-            <a class="btn btn-outline" href="tel:+79168160717">Позвонить: +7 916 816-07-17 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
-            <a class="contact-mail-link" href="mailto:lae345@mail.ru">lae345@mail.ru</a>
-          </div>
+          <h2 id="contact-heading">Есть задача?<br /><em>Давайте<br />обсудим.</em></h2>
+          <p>Расскажите о проекте, и мы предложим подходящее решение.</p>
+          <a class="btn btn-outline" :href="contact.telegram" target="_blank" rel="noopener noreferrer">
+            Написать в Telegram <SiteArrow />
+          </a>
         </div>
-        <form class="contact-form" id="project-form" action="mailto:lae345@mail.ru" method="POST" enctype="text/plain" aria-label="Заявка по электронной почте">
-          <h3>Оставить заявку</h3>
-          <p class="contact-form-intro">Опишите задачу - подготовим письмо для отправки с вашей почты.</p>
-          <div class="contact-fields">
-            <div class="contact-field">
-              <label for="contact-name">Ваше имя</label>
-              <input id="contact-name" type="text" name="name" autocomplete="name" maxlength="80" placeholder="Как к вам обращаться" required />
-            </div>
-            <div class="contact-field">
-              <label for="contact-email">Email для ответа</label>
-              <input id="contact-email" type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@company.ru" required />
-            </div>
-            <div class="contact-field">
-              <label for="contact-message">Коротко о задаче</label>
-              <textarea id="contact-message" name="message" minlength="10" maxlength="1500" rows="4" placeholder="Что нужно разработать и для чего?" required></textarea>
-            </div>
-          </div>
-          <div class="contact-consent" id="contact-consent" hidden>
-            <label><input id="contact-consent-checkbox" type="checkbox" name="consent" /> <span>Даю согласие на обработку персональных данных для ответа на обращение. <a href="./consent.html" target="_blank" rel="noopener noreferrer">Условия согласия</a> · <a href="./privacy.html" target="_blank" rel="noopener noreferrer">Политика обработки данных</a></span></label>
-          </div>
-          <input type="text" name="website" tabindex="-1" autocomplete="off" class="contact-honeypot" aria-hidden="true" />
-          <button class="btn btn-dark contact-submit" type="submit"><span class="contact-submit-label">Подготовить письмо</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></button>
-          <p class="contact-feedback" id="contact-feedback" role="status" aria-live="polite"></p>
-          <p class="contact-privacy" id="contact-privacy">Откроется ваша почтовая программа. Письмо не отправляется автоматически.</p>
-        </form>
+        <ProjectForm />
       </div>
     </section>
   </main>

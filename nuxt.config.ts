@@ -14,8 +14,8 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'ru' },
       meta: [{ name: 'theme-color', content: '#ffffff' }],
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: '/assets/lyaskovsky-mark-v3.svg' },
-        { rel: 'icon', type: 'image/png', sizes: '64x64', href: '/assets/favicon-v3.png' }
+        { rel: 'icon', type: 'image/png', sizes: '64x64', href: '/assets/favicon-lyaskovsky.png' },
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/onest-variable.woff2', crossorigin: 'anonymous' }
       ]
     }
   },

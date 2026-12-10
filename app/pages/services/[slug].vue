@@ -5,35 +5,51 @@ const route = useRoute()
 const service = Object.hasOwn(services, route.params.slug) && services[route.params.slug]
 if (!service) throw createError({ statusCode: 404, statusMessage: 'Service not found' })
 
-useSiteEffects()
+const main = useTemplateRef('main')
+useSiteEffects(main)
+
 useSeoMeta({ title: service.title, description: service.description })
 useHead({ link: [{ rel: 'canonical', href: 'https://lyaskovsky.ru/services/' + route.params.slug }] })
 </script>
 
 <template>
-  <main id="main">
+  <main id="main" ref="main" tabindex="-1">
     <section class="hero service-hero" aria-labelledby="hero-title">
       <div class="wrap hero-main">
         <div class="hero-copy">
-          <h1 id="hero-title">{{ service.prefix }}<span>{{ service.accent }}</span>{{ service.suffix }}</h1>
-          <p>{{ service.description }}</p>
+          <a class="inline-link service-back" href="/#services"><SiteArrow direction="left" /> Все услуги</a>
+          <h1 id="hero-title">{{ service.prefix }}<em>{{ service.accent }}</em>{{ service.suffix }}</h1>
+          <p class="hero-description">{{ service.description }}</p>
           <div class="hero-actions">
-            <a class="btn btn-dark" href="/#contact">Обсудить проект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
-            <a class="inline-link" href="/#services">Все услуги</a>
+            <a class="btn btn-dark" href="/#contact">Обсудить проект <SiteArrow /></a>
           </div>
         </div>
-        <figure class="hero-visual"><img :src="service.image" :alt="service.alt" width="960" height="720" fetchpriority="high" decoding="async" /></figure>
+        <figure class="hero-visual">
+          <img :src="service.image" :alt="service.alt" width="1448" height="1086"
+               fetchpriority="high" decoding="async" data-parallax />
+        </figure>
       </div>
     </section>
-    <div class="portfolio section">
-      <div class="wrap">
-        <div class="solution-pair">
-          <section v-for="section in service.sections" :key="section.heading" class="solution-item">
-            <h2>{{ section.heading }}</h2>
-            <p class="solution-description">{{ section.text }}</p>
-          </section>
-        </div>
-      </div>
+
+    <div class="wrap service-details">
+      <section v-for="section in service.sections" :key="section.heading" class="ruled-section detail-row" data-reveal>
+        <h2>{{ section.heading }}</h2>
+        <p>{{ section.text }}</p>
+      </section>
+      <section class="ruled-section detail-row" data-reveal>
+        <h2>Что передаём после запуска</h2>
+        <p>Передаём систему, документацию и доступы. Перед запуском проверяем согласованные рабочие сценарии и обсуждаем поддержку.</p>
+      </section>
     </div>
+
+    <section class="contact-section detail-contact" aria-labelledby="detail-contact-heading">
+      <div class="wrap detail-contact-layout" data-reveal>
+        <div class="section-heading">
+          <h2 id="detail-contact-heading">Есть задача? <em>Давайте обсудим.</em></h2>
+          <p>Расскажите о проекте, и мы предложим подходящее решение.</p>
+        </div>
+        <a class="btn btn-dark" href="/#contact">Обсудить проект <SiteArrow /></a>
+      </div>
+    </section>
   </main>
 </template>

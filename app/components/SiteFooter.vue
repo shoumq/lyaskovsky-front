@@ -1,6 +1,25 @@
+<script setup>
+import { contact, homeNavigation, legalLinks } from '~/data/site'
+
+const { apiReady } = useContactAvailability()
+</script>
+
 <template>
-  <footer class="footer dark-section">
-    <div class="wrap footer-main"><a href="/" class="brand" aria-label="LYASKOVSKY - на главную"><img src="/assets/lyaskovsky-logo-v3.svg" alt="" width="950" height="164" loading="lazy" /></a><p>Заказная разработка корпоративных систем, веб-сервисов и AI-автоматизации.</p><div class="footer-links"><a class="footer-contact" href="https://t.me/Andreyl912" target="_blank" rel="noopener noreferrer">Telegram · @Andreyl912</a><a href="tel:+79168160717">+7 916 816-07-17</a><a href="mailto:lae345@mail.ru">lae345@mail.ru</a></div></div>
-    <div class="wrap footer-bottom"><span>© 2026 LYASKOVSKY</span><span>Корпоративные системы · API · AI</span><span>Демонстрационная версия</span></div>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <SiteBrand />
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a v-for="item in homeNavigation" :key="item.id" :href="'/#' + item.id">{{ item.label }}</a>
+      </nav>
+      <address class="footer-contacts">
+        <a :href="contact.telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a :href="'tel:' + contact.phone">{{ contact.displayedPhone }}</a>
+        <a :href="'mailto:' + contact.email">{{ contact.email }}</a>
+      </address>
+      <div v-if="apiReady" class="footer-legal">
+        <a v-for="link in legalLinks" :key="link.href" :href="link.href">{{ link.label }}</a>
+      </div>
+      <small>© 2026 LYASKOVSKY.</small>
+    </div>
   </footer>
 </template>
