@@ -21,7 +21,6 @@ export function useConsultation(service) {
   const draft = ref('')
   const error = ref('')
   const busy = ref('')
-  const acknowledged = ref(false)
   const canRetry = ref(false)
   let token
   let controller
@@ -64,14 +63,14 @@ export function useConsultation(service) {
 
   function send(text = draft.value) {
     text = text.trim()
-    if (!acknowledged.value || !text || busy.value) return
+    if (!text || busy.value) return
     const turn = reactive({ user: text, answer: '', complete: false })
     thread.value.push(turn)
     canRetry.value = false
     return run('chat', async signal => {
       try {
         if (!token) {
-          const response = await request('session', { body: { acknowledged: true }, signal })
+          const response = await request('session', { body: {}, signal })
           const session = await response.json()
           if (signal.aborted) return
           token = session.token
@@ -119,13 +118,12 @@ export function useConsultation(service) {
       thread.value = []
       draft.value = ''
       error.value = ''
-      acknowledged.value = false
       canRetry.value = false
     }
     return true
   }
 
-  return { thread, draft, error, busy, acknowledged, canRetry, send, reset, stop: () => controller?.abort() }
+  return { thread, draft, error, busy, canRetry, send, reset, stop: () => controller?.abort() }
 }
 
 function actionId() {

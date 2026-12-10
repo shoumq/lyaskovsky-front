@@ -4,42 +4,82 @@ import { useConsultation } from '~/composables/useConsultation'
 
 const props = defineProps({
   opened: Boolean,
-  maxInput: { type: Number, required: true },
-  requiresDisclosure: { type: Boolean, default: true }
+  maxInput: { type: Number, required: true }
 })
 const emit = defineEmits(['close'])
 const dialog = useTemplateRef('dialog')
 const flow = useTemplateRef('flow')
 const closeButton = useTemplateRef('closeButton')
 const composer = useTemplateRef('composer')
-const disclosureNotice = useTemplateRef('disclosureNotice')
 const route = useRoute()
 const service = computed(() => typeof route.params.slug === 'string' && Object.hasOwn(services, route.params.slug)
   ? route.params.slug : null)
-const { thread, draft, error, busy, acknowledged, canRetry, send,
+const { thread, draft, error, busy, canRetry, send,
   reset, stop } = useConsultation(service)
 const { openContact } = useProjectDraft()
 const nearEnd = ref(true)
 const status = ref('')
 const resetting = ref(false)
-const showDisclosure = ref(false)
+let viewport
+let viewportFrame = 0
+let pageScroll
+
+function lockPage() {
+  if (!window.matchMedia('(max-width: 640px)').matches) return
+  pageScroll = window.scrollY
+  document.body.style.setProperty('--ai-page-top', `-${pageScroll}px`)
+  document.body.classList.add('ai-page-locked')
+}
+
+function unlockPage() {
+  if (pageScroll === undefined) return
+  document.body.classList.remove('ai-page-locked')
+  document.body.style.removeProperty('--ai-page-top')
+  window.scrollTo({ top: pageScroll, behavior: 'instant' })
+  pageScroll = undefined
+}
 
 function syncDialog() {
   if (props.opened && !dialog.value.open) {
+    lockPage()
+    sizeToViewport()
     dialog.value.showModal()
-    closeButton.value?.focus()
-  } else if (!props.opened && dialog.value.open) dialog.value.close()
+    closeButton.value?.focus({ preventScroll: true })
+  } else if (!props.opened) closeDialog()
 }
+
+function closeDialog() {
+  if (dialog.value?.open) dialog.value.close()
+  unlockPage()
+}
+
 function sizeToViewport() {
-  const height = window.visualViewport?.height
-  if (height) dialog.value?.style.setProperty('--ai-viewport-height', height + 'px')
+  if (!viewport?.height || !dialog.value) return
+  dialog.value.style.setProperty('--ai-viewport-height', `${viewport.height}px`)
+  dialog.value.style.setProperty('--ai-viewport-top', `${viewport.offsetTop}px`)
 }
+
+function scheduleViewportUpdate() {
+  if (!dialog.value?.open || viewportFrame) return
+  viewportFrame = requestAnimationFrame(() => {
+    viewportFrame = 0
+    sizeToViewport()
+    if (nearEnd.value) scrollEnd()
+  })
+}
+
 onMounted(() => {
+  viewport = window.visualViewport
   syncDialog()
-  sizeToViewport()
-  window.visualViewport?.addEventListener('resize', sizeToViewport)
+  viewport?.addEventListener('resize', scheduleViewportUpdate)
+  viewport?.addEventListener('scroll', scheduleViewportUpdate)
 })
-onUnmounted(() => window.visualViewport?.removeEventListener('resize', sizeToViewport))
+onBeforeUnmount(() => {
+  viewport?.removeEventListener('resize', scheduleViewportUpdate)
+  viewport?.removeEventListener('scroll', scheduleViewportUpdate)
+  cancelAnimationFrame(viewportFrame)
+  closeDialog()
+})
 watch(() => props.opened, syncDialog)
 
 function measure() {
@@ -73,33 +113,14 @@ function onEnter(event) {
 }
 
 function submit() {
-  if (!draft.value.trim() || draft.value.length > props.maxInput || busy.value || showDisclosure.value) return
-  if (props.requiresDisclosure && !acknowledged.value) {
-    showDisclosure.value = true
-    nextTick(() => disclosureNotice.value?.focus())
-    return
-  }
-  acknowledged.value = true
+  if (!draft.value.trim() || draft.value.length > props.maxInput || busy.value) return
   nearEnd.value = true
   send()
-}
-
-function confirmDisclosure() {
-  acknowledged.value = true
-  showDisclosure.value = false
-  submit()
-  nextTick(() => composer.value?.focus())
-}
-
-function dismissDisclosure() {
-  showDisclosure.value = false
-  nextTick(() => composer.value?.focus())
 }
 
 async function newDialogue() {
   if (resetting.value) return
   resetting.value = true
-  showDisclosure.value = false
   const deleted = await reset()
   resetting.value = false
   status.value = deleted ? '' : 'Локальный диалог очищен. Серверное удаление не подтверждено, сессия истечёт автоматически.'
@@ -108,6 +129,7 @@ async function newDialogue() {
 }
 
 function goToContact() {
+  closeDialog()
   emit('close', false)
   openContact()
 }
@@ -139,15 +161,7 @@ function goToContact() {
       </header>
 
       <div ref="flow" class="ai-flow" @scroll.passive="measure">
-        <section v-if="showDisclosure" class="ai-disclosure" aria-label="Обработка сообщения">
-          <p ref="disclosureNotice" tabindex="-1">Текст получит поставщик ИИ через AITUNNEL. Обработка возможна за пределами РФ. Не отправляйте личные данные, пароли и конфиденциальные материалы.</p>
-          <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Как обрабатываются данные</a>
-          <div class="ai-actions">
-            <button type="button" :disabled="!draft.trim()" @click="confirmDisclosure">Отправить сообщение</button>
-            <button type="button" @click="dismissDisclosure">Вернуться к вводу</button>
-          </div>
-        </section>
-        <section v-else-if="!thread.length" class="ai-welcome">
+        <section v-if="!thread.length" class="ai-welcome">
           <h3>Чем могу помочь?</h3>
           <p v-if="service">Можем начать с вашей задачи по услуге «{{ services[service].name }}».</p>
         </section>
@@ -181,7 +195,7 @@ function goToContact() {
               <rect x="6" y="6" width="12" height="12" rx="2" />
             </svg>
           </button>
-          <button v-else type="button" class="ai-send" :disabled="showDisclosure || !draft.trim() || resetting"
+          <button v-else type="button" class="ai-send" :disabled="!draft.trim() || resetting"
                   :aria-label="canRetry ? 'Повторить' : 'Отправить'" :title="canRetry ? 'Повторить' : 'Отправить'" @click="submit">
             <SiteArrow />
           </button>

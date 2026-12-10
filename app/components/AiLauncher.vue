@@ -4,7 +4,6 @@ const available = ref(false)
 const loaded = ref(false)
 const opened = ref(false)
 const maxInput = ref(2500)
-const requiresDisclosure = ref(true)
 const launcher = useTemplateRef('launcher')
 const overlaps = ref(false)
 let frame = 0
@@ -28,7 +27,6 @@ onMounted(async () => {
     if (!response.ok) return
     const health = await response.json()
     available.value = health.enabled === true && health.ready === true
-    requiresDisclosure.value = health.requiresDisclosure !== false
     if (Number.isSafeInteger(health.maxInputChars)) maxInput.value = health.maxInputChars
     if (available.value) {
       window.addEventListener('scroll', checkOverlap, { passive: true })
@@ -70,7 +68,7 @@ function close(returnFocus) {
         <circle cx="16" cy="11.5" r="1" fill="currentColor" />
       </svg>
     </button>
-    <AiChat v-if="loaded" :opened="opened" :max-input="maxInput" :requires-disclosure="requiresDisclosure" @close="close" />
+    <AiChat v-if="loaded" :opened="opened" :max-input="maxInput" @close="close" />
   </div>
 </template>
 

@@ -16,7 +16,7 @@ async def check(origin):
         health = (await client.get("/api/ai/health")).raise_for_status().json()
         if not (health["enabled"] and health["ready"]):
             raise RuntimeError("AI is disabled or not configured")
-        session = (await client.post("/api/ai/session", json={"acknowledged": True})).raise_for_status().json()
+        session = (await client.post("/api/ai/session", json={})).raise_for_status().json()
         auth = {"Authorization": "Bearer " + session["token"]}
         try:
             async with client.stream("POST", "/api/ai/chat", headers=auth, json={

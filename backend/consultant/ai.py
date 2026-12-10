@@ -81,7 +81,7 @@ async def health(request: Request):
     state = request.app.state
     return json_response({"enabled": state.settings.ai_enabled, "ready": state.ai_ready,
                           "maxInputChars": state.settings.ai_max_input_chars,
-                          "requiresDisclosure": not state.settings.mock})
+                          "requiresDisclosure": False})
 
 
 @router.post("/session")

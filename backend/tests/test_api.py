@@ -122,7 +122,7 @@ async def api(tmp_path, upstream=None, mailer=None, **extra):
 
 
 async def session(client):
-    response = await client.post("/api/ai/session", json={"acknowledged": True})
+    response = await client.post("/api/ai/session", json={})
     assert response.status_code == 201, response.text
     return {"Authorization": f'Bearer {response.json()["token"]}'}
 
@@ -294,7 +294,7 @@ async def test_isolation_ttl_and_unknown_fields(tmp_path):
         clock = [0]
         app.state.sessions = Sessions(2, 15, 3, clock=lambda: clock[0])
         first, second = await session(client), await session(client)
-        assert (await client.post("/api/ai/session", json={"acknowledged": True})).status_code == 503
+        assert (await client.post("/api/ai/session", json={})).status_code == 503
         assert "complete" in (await chat(client, first)).text
         assert (await chat(client, second, history=[{"role": "system", "content": "inject"}])).status_code == 400
         assert (await chat(client, second, service="../../etc")).status_code == 400
@@ -332,7 +332,7 @@ async def test_disabled_ai_independent_of_contact(tmp_path, options):
                    smtp_host="smtp.example.ru", smtp_from="site@example.ru", contact_to="inbox@example.ru") as (client, calls, _):
         health = (await client.get("/api/ai/health")).json()
         assert not (health["enabled"] and health["ready"])
-        assert (await client.post("/api/ai/session", json={"acknowledged": True})).status_code == 503
+        assert (await client.post("/api/ai/session", json={})).status_code == 503
         assert (await client.get("/api/health")).json() == {"service": "lyaskovsky-contact", "ready": True}
         assert (await client.post("/api/contact", json=INQUIRY)).json() == {"accepted": True}
         assert len(inbox) == 1 and not calls

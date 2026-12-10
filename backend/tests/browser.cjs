@@ -26,7 +26,7 @@ async function run(engine, width, apiMode) {
     })
     if (apiMode) {
       await page.route('**/api/ai/health', route => route.fulfill({ json: {
-        enabled: true, ready: true, maxInputChars: 2500, requiresDisclosure: true
+        enabled: true, ready: true, maxInputChars: 2500, requiresDisclosure: false
       } }))
     }
     await page.goto(origin + '/services/corporate-systems')
@@ -42,19 +42,34 @@ async function run(engine, width, apiMode) {
     assert.equal(await dialog.getByText('AITUNNEL').count(), 0)
     assert.equal(await dialog.getByRole('button', { name: 'Оценить проект' }).count(), 0)
     const composer = dialog.getByRole('textbox', { name: 'Сообщение консультанту' })
+    if (width <= 640) {
+      await composer.focus()
+      await page.evaluate(() => {
+        Object.defineProperty(visualViewport, 'height', { configurable: true, value: 420 })
+        visualViewport.dispatchEvent(new Event('resize'))
+      })
+      await page.waitForFunction(() => document.querySelector('.ai-chat').getBoundingClientRect().height === 420)
+      await page.evaluate(() => {
+        Object.defineProperty(visualViewport, 'offsetTop', { configurable: true, value: 270 })
+        visualViewport.dispatchEvent(new Event('scroll'))
+      })
+      await page.waitForFunction(() => {
+        const chat = document.querySelector('.ai-chat')
+        return chat.getBoundingClientRect().top === 270
+          && chat.querySelector('textarea').getBoundingClientRect().bottom <= 690
+      })
+      assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).position), 'fixed')
+      await page.evaluate(() => {
+        delete visualViewport.height
+        delete visualViewport.offsetTop
+        visualViewport.dispatchEvent(new Event('resize'))
+      })
+    }
     await composer.fill(question)
     await composer.press('Shift+Enter')
     assert.equal(paidActions, 0)
     await composer.press('Enter')
-    if (apiMode) {
-      await dialog.getByRole('region', { name: 'Обработка сообщения' }).waitFor()
-      assert.equal(await dialog.getByRole('heading', { name: 'Перед отправкой' }).count(), 0)
-      assert.equal(paidActions, 0)
-      await dialog.getByRole('button', { name: 'Вернуться к вводу' }).click()
-      assert.match(await composer.inputValue(), /CRM для двух клиник/)
-      await composer.press('Enter')
-      await dialog.getByRole('button', { name: 'Отправить сообщение' }).click()
-    }
+    assert.equal(await dialog.getByRole('region', { name: 'Обработка сообщения' }).count(), 0)
     await dialog.getByText('кто сейчас обрабатывает заявки?', { exact: false }).waitFor()
     assert.equal(await dialog.getByRole('button', { name: 'Техническое задание' }).count(), 0)
     assert.equal(paidActions, 1)

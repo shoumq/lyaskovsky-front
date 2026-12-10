@@ -11,7 +11,8 @@ class StrictModel(BaseModel):
 
 
 class NewSession(StrictModel):
-    acknowledged: Literal[True]
+    # Accept the field sent by older clients. Session creation requires no acknowledgment.
+    acknowledged: Literal[True] | None = None
 
 
 class Action(StrictModel):
