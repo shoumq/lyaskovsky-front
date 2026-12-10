@@ -2,13 +2,16 @@
 import { contact, legalLinks } from '~/data/site'
 
 const { apiReady, apiStatus } = useContactAvailability()
+const { message: projectMessage, transfer } = useProjectDraft()
+const consent = ref(false)
+watch(transfer, () => { consent.value = false })
 const sending = ref(false)
 const feedback = ref('')
 const failed = ref(false)
 
 async function submitProject(event) {
   const form = event.currentTarget
-  if (!apiReady.value || sending.value || !form.reportValidity()) return
+  if (apiStatus.value === 'checking' || sending.value || !form.reportValidity()) return
 
   const data = new FormData(form)
   const website = String(data.get('website') || '')
@@ -17,6 +20,14 @@ async function submitProject(event) {
   const name = String(data.get('name') || '').trim()
   const email = String(data.get('email') || '').trim()
   const message = String(data.get('message') || '').trim()
+  if (!apiReady.value) {
+    const subject = encodeURIComponent('Заявка на разработку — LYASKOVSKY')
+    const body = encodeURIComponent(`Имя: ${name}\nEmail: ${email}\n\n${message}`)
+    window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`
+    feedback.value = 'Проверьте черновик в почтовой программе и отправьте его, когда будете готовы.'
+    failed.value = false
+    return
+  }
   failed.value = false
 
   sending.value = true
@@ -33,6 +44,8 @@ async function submitProject(event) {
     if (!response.ok || result.accepted !== true) throw new Error('Contact API rejected request')
 
     form.reset()
+    projectMessage.value = ''
+    consent.value = false
     feedback.value = 'Спасибо! Заявка принята. Мы ответим вам по почте.'
   } catch {
     failed.value = true
@@ -50,10 +63,10 @@ async function submitProject(event) {
 
     <p v-if="!apiReady" id="contact-availability" class="contact-privacy" role="status">
       <template v-if="apiStatus === 'checking'">Проверяем доступность отправки…</template>
-      <template v-else>Отправка через сайт недоступна. Напишите на {{ contact.email }} или в Telegram.</template>
+      <template v-else>Можно открыть черновик письма или написать в Telegram.</template>
     </p>
 
-    <fieldset class="contact-inputs" :disabled="!apiReady || sending">
+    <fieldset class="contact-inputs" :disabled="apiStatus === 'checking' || sending">
       <div class="contact-fields">
         <div class="contact-field">
           <label for="contact-name">Ваше имя</label>
@@ -67,13 +80,13 @@ async function submitProject(event) {
         </div>
         <div class="contact-field">
           <label for="contact-message">Расскажите о задаче</label>
-          <textarea id="contact-message" name="message" minlength="10" maxlength="1500" rows="2"
+          <textarea id="contact-message" v-model="projectMessage" name="message" minlength="10" maxlength="1500" rows="2"
                     placeholder="Опишите задачу, цели и важные детали…" required></textarea>
         </div>
       </div>
 
       <div v-if="apiReady" id="contact-consent" class="contact-consent">
-        <input id="contact-consent-checkbox" name="consent" type="checkbox" required />
+        <input id="contact-consent-checkbox" v-model="consent" name="consent" type="checkbox" required />
         <label for="contact-consent-checkbox">Даю согласие на обработку персональных данных для ответа на обращение.</label>
       </div>
 
@@ -83,9 +96,9 @@ async function submitProject(event) {
       <a v-for="link in legalLinks" :key="link.href" :href="link.href"
          target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
     </div>
-    <button class="btn btn-violet contact-submit" type="submit" :disabled="!apiReady || sending"
+    <button class="btn btn-violet contact-submit" type="submit" :disabled="apiStatus === 'checking' || sending"
             :aria-busy="sending" :aria-describedby="apiReady ? 'contact-privacy' : 'contact-availability'">
-      {{ sending ? 'Отправляем письмо…' : 'Отправить письмо' }} <SiteArrow />
+      {{ sending ? 'Отправляем письмо…' : apiReady ? 'Отправить письмо' : 'Открыть черновик письма' }} <SiteArrow />
     </button>
     <p id="contact-feedback" class="contact-feedback" :class="{ 'is-error': failed }" role="status">{{ feedback }}</p>
     <p v-if="apiReady" id="contact-privacy" class="contact-privacy">Заявка будет отправлена на наш сервер в России.</p>

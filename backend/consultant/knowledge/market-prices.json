@@ -1,0 +1,29 @@
+{
+  "checked_on": "2026-12-10",
+  "offers": {
+    "corporate-systems": {
+      "studio": "DELBA",
+      "scope": "веб-система с процессами, ролями и интеграциями",
+      "price": "от 1 500 000 ₽, НДС дополнительно",
+      "source": "https://delba.ru/napravleniya/sistemy/"
+    },
+    "web-portals": {
+      "studio": "ITC MEDIA",
+      "scope": "сайт с личным кабинетом либо кабинет с интеграциями",
+      "price": "от 350 000 ₽ за сайт с кабинетом и от 500 000 ₽ за кабинет с интеграциями",
+      "source": "https://itc.media/razrabotka-lichnogo-kabineta/"
+    },
+    "integrations": {
+      "studio": "inreallab",
+      "scope": "интеграция 1С с CRM, банком или маркетплейсом за одно направление обмена",
+      "price": "40 000–300 000 ₽",
+      "source": "https://inreallab.ru/price/servisy-i-platformy"
+    },
+    "ai-assistants": {
+      "studio": "Dimax Group",
+      "scope": "лёгкий пилот ассистента по базе знаний",
+      "price": "150 000–400 000 ₽",
+      "source": "https://dimaxgroup.ru/razrabotka-llm-prilozheniy/"
+    }
+  }
+}

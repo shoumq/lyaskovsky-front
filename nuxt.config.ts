@@ -6,6 +6,13 @@ const servicePaths = Object.keys(services).map(slug => `/services/${slug}`)
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devServer: { host: '127.0.0.1', port: 4173 },
+  $development: {
+    nitro: {
+      devProxy: process.env.LY_API_DEV_PROXY === 'true'
+        ? { '/api': { target: 'http://127.0.0.1:8080/api', changeOrigin: false } }
+        : {}
+    }
+  },
   debug: false,
   devtools: { enabled: false },
   css: ['~/assets/styles.css'],

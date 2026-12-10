@@ -1,0 +1,10 @@
+**
+!package.json
+!package-lock.json
+!nuxt.config.ts
+!app/
+!app/**
+!public/
+!public/**
+!deploy/
+!deploy/nginx.conf

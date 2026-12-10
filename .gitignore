@@ -5,3 +5,10 @@ backend/.env
 .DS_Store
 .nuxt/
 .output/
+.env.*
+!.env.example
+.venv/
+.secrets/
+state/
+__pycache__/
+.pytest_cache/

@@ -1,8 +1,23 @@
 # LYASKOVSKY
 
-Сайт на Nuxt 4 и Vue 3. Главная и четыре страницы услуг собираются в HTML для статического хостинга. Контактная форма отправляет запросы через отдельный Go API.
+Сайт на Nuxt 4 и Vue 3. Главная и четыре страницы услуг собираются в HTML для статического хостинга. Контактная форма отправляет запросы через общий FastAPI, который также обслуживает виджет LYASKOVSKY AI.
 
 ## Локальный запуск
+
+### Docker Compose
+
+Compose собирает статический сайт и запускает Nginx и FastAPI. Откройте `backend/.env.local` и установите `ENVIRONMENT=development` и `SITE_ORIGIN=http://127.0.0.1:4280`. Для проверки интерфейса задайте `AI_ENABLED=true` и `AI_MOCK_ENABLED=true`. Для реальных ответов используйте настройку AITUNNEL из руководства backend и задайте `AI_MOCK_ENABLED=false`. Если файла ещё нет, скопируйте `backend/.env.example` в `backend/.env.local` и задайте эти значения.
+
+Из корня проекта выполните:
+
+```sh
+export LYASKOVSKY_ENV_FILE=./backend/.env.local LY_API_PORT=8081
+docker compose up -d --build
+```
+
+Сайт и API доступны на http://127.0.0.1:4280. Порт 8081 позволяет запустить Compose рядом с прежним локальным FastAPI на 8080. После изменений кода или базы знаний повторите `docker compose up -d --build`. Для просмотра логов используйте `docker compose logs -f web api`, для остановки — `docker compose down`. Счётчик расходов хранится в томе Compose между запусками.
+
+### Nuxt с автообновлением
 
 Для разработки подойдёт Node.js 22.19 или новее в ветке 22.x. Из корня проекта выполните:
 
@@ -19,7 +34,7 @@ npm run dev
 - `app/pages/services/[slug].vue` и `app/data/services.json` — шаблон и содержимое страниц услуг.
 - `app/components/` — общие шапка, подвал, фирменный знак, стрелки и форма.
 - `app/composables/useSiteEffects.js` — прокрутка и анимации.
-- `app/composables/useContactAvailability.js` — проверка готовности Go API.
+- `app/composables/useContactAvailability.js` — проверка готовности контактного API.
 - `app/assets/styles.css` — стили сайта.
 - `public/` — изображения, robots.txt и sitemap.xml.
 
@@ -31,8 +46,7 @@ npm run build
 
 Скопируйте содержимое `dist/` в корень сайта. Страницы услуг доступны по адресам вида `/services/ai-assistants`. Для HTTP-перенаправления со старых адресов используйте пример Nginx из `backend/README.md`.
 
-Go API из `backend/` запускается отдельно на VPS по инструкции `backend/README.md`.
-На статическом хостинге `public/api/health` сообщает, что отправка через форму недоступна. При развёртывании Go API запросы к `/api/` должны идти в reverse proxy, как в примере конфигурации сервера.
+FastAPI из `backend/` запускается отдельно на VPS. [Запуск разработки, Compose, настройка AITUNNEL и откат](backend/README.md). Nginx раздаёт `dist/` и проксирует `/api/`. На статическом хостинге контактная форма открывает почтовый черновик. Для CI предусмотрен workflow сборки без публикации.
 
 ## Что является исходниками графики
 

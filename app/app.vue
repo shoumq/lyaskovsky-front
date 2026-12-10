@@ -9,5 +9,6 @@ onMounted(checkAvailability)
     <SiteHeader />
     <NuxtPage :page-key="route => route.path" />
     <SiteFooter />
+    <ClientOnly><AiLauncher /></ClientOnly>
   </div>
 </template>
