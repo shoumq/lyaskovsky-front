@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "app/assets/cabinet.css"
+        ],
+        "createdAt": "2026-12-11T00:18:49.219Z",
+        "reason": "Codex verified the approvals reference and CSS: the 4px bottom edge marks the selected square-cornered tab; border-radius is explicitly zero."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "public/cabinet-assets/fonts/inter.css"
+        ],
+        "createdAt": "2026-12-11T07:32:22.459Z",
+        "reason": "The cabinet specification explicitly requires the bundled local Inter font with Cyrillic. All three declarations define subsets of that same family."
+      }
+    ]
+  }
+}

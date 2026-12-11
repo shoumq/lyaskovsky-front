@@ -13,6 +13,7 @@ services:
     build: ./backend
     env_file: ${LYASKOVSKY_ENV_FILE:-./backend/.env}
     environment:
+      CABINET_DB: ${LY_CABINET_DB:-/state/cabinet.sqlite3}
       AI_COST_DB: /state/ai-cost.sqlite3
     ports:
       - "127.0.0.1:${LY_API_PORT:-8080}:8080"

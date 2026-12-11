@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /api/
+Disallow: /cabinet
 
 Sitemap: https://lyaskovsky.ru/sitemap.xml

@@ -8,9 +8,10 @@ export default defineNuxtConfig({
   devServer: { host: '127.0.0.1', port: 4173 },
   $development: {
     nitro: {
-      devProxy: process.env.LY_API_DEV_PROXY === 'true'
-        ? { '/api': { target: 'http://127.0.0.1:8080/api', changeOrigin: false } }
-        : {}
+      devProxy: {
+        '/api/cabinet': { target: (process.env.CABINET_API_ORIGIN || 'http://127.0.0.1:8080') + '/api/cabinet', changeOrigin: false },
+        ...(process.env.LY_API_DEV_PROXY === 'true' ? { '/api': { target: 'http://127.0.0.1:8080/api', changeOrigin: false } } : {})
+      }
     }
   },
   debug: false,

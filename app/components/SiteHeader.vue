@@ -69,6 +69,7 @@ onBeforeUnmount(() => {
            :aria-current="activeSection === item.id ? 'location' : undefined" @click="closeMenu()">
           {{ item.label }}
         </a>
+        <NuxtLink to="/cabinet/login" @click="closeMenu()">Личный кабинет</NuxtLink>
         <a class="btn btn-outline header-contact" :href="sectionHref('contact')" @click="closeMenu()">
           Обсудить проект <SiteArrow />
         </a>

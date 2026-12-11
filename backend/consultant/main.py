@@ -1,5 +1,7 @@
 import asyncio
 import logging
+from cabinet import actions, tracker
+from cabinet.middleware import CabinetBoundary
 import sqlite3
 from contextlib import asynccontextmanager, suppress
 
@@ -56,9 +58,15 @@ def create_app(settings=None, transport=None, mailer=deliver):
         ) as client:
             state.provider = AITunnel(client, config)
             worker = asyncio.create_task(prune_sessions(state.sessions, config.ai_session_ttl_seconds))
+            tracker_headers = tracker.tracker_headers()
+            tracker_worker = asyncio.create_task(tracker.tracker_loop(tracker_headers)) if tracker_headers else None
             try:
                 yield
             finally:
+                if tracker_worker:
+                    tracker_worker.cancel()
+                    with suppress(asyncio.CancelledError):
+                        await tracker_worker
                 worker.cancel()
                 with suppress(asyncio.CancelledError):
                     await worker
@@ -76,6 +84,8 @@ def create_app(settings=None, transport=None, mailer=deliver):
     app.add_api_route("/api/health", health, methods=["GET"])
     app.add_api_route("/api/contact", submit, methods=["POST"])
     app.include_router(router)
+    app.include_router(actions.router)
+    app.add_middleware(CabinetBoundary)
     return app
 
 
